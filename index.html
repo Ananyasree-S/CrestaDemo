@@ -254,7 +254,7 @@
 
 <script>
   (function () {
-    
+
     const styleEl = document.createElement("style");
     styleEl.textContent = `
       :root {
@@ -277,6 +277,8 @@
     document.head.appendChild(styleEl);
 
     const crestaWidget = document.createElement("cresta-ai-agent-widget");
+    crestaWidget.setAttribute("cresta-voice-agent", "01a27340-ef35-76cb-bea2-19b24b93d5e7");
+    crestaWidget.setAttribute("use-livekit", true);
     crestaWidget.setAttribute("ui-roundness", "oval");
     crestaWidget.setAttribute("selected-theme", "glass");
     crestaWidget.setAttribute("cresta-customer", "firstsource");
