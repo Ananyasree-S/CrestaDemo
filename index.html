@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triple-S | Member and Provider Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: #1b2433;
+    background: #ffffff;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .topbar {
+    background: #0b2e59; color: #fff; font-size: 13px;
+    padding: 8px 32px; display: flex; justify-content: flex-end; gap: 20px;
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 32px; border-bottom: 1px solid #e6ebf3; position: sticky; top: 0; background: #fff; z-index: 10;
+  }
+  .logo { font-weight: 700; font-size: 20px; color: #0b2e59; }
+  .logo span { color: #1e56d8; }
+  nav { display: flex; gap: 26px; font-size: 15px; font-weight: 500; color: #2d3a4f; }
+  nav a:hover { color: #1e56d8; }
+  .login {
+    background: #1e56d8; color: #fff; padding: 9px 18px; border-radius: 8px; font-weight: 600; font-size: 14px;
+  }
+
+  .hero {
+    background: linear-gradient(120deg, #0b2e59 0%, #1e56d8 100%);
+    color: #fff; padding: 80px 32px;
+  }
+  .hero-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: 42px; line-height: 1.15; margin: 0 0 16px; font-weight: 700; }
+  .hero p { font-size: 17px; line-height: 1.6; opacity: 0.92; margin: 0 0 26px; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; display: inline-block; }
+  .btn-light { background: #fff; color: #0b2e59; }
+  .btn-outline { border: 1px solid #fff; color: #fff; }
+
+  .quick {
+    background: #fff; border-radius: 14px; padding: 26px; color: #1b2433;
+    box-shadow: 0 16px 40px rgba(11, 46, 89, 0.25);
+  }
+  .quick h2 { margin: 0 0 14px; font-size: 18px; color: #0b2e59; }
+  .quick-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid #eef1f6; font-size: 15px;
+  }
+  .quick-item:last-child { border-bottom: none; }
+  .quick-item small { display: block; color: #6b7585; font-size: 12px; margin-top: 2px; }
+  .arrow { color: #1e56d8; font-weight: 600; }
+
+  section { padding: 64px 32px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .section-title { font-size: 30px; color: #0b2e59; margin: 0 0 8px; }
+  .section-sub { color: #5a6679; font-size: 16px; margin: 0 0 36px; }
+
+  .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .product {
+    border: 1px solid #e6ebf3; border-radius: 12px; padding: 22px; transition: box-shadow .2s, transform .2s;
+  }
+  .product:hover { box-shadow: 0 10px 24px rgba(11, 46, 89, 0.1); transform: translateY(-2px); }
+  .product .icon {
+    width: 42px; height: 42px; border-radius: 10px; background: #eef3fc; color: #1e56d8;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 14px;
+  }
+  .product h3 { margin: 0 0 8px; font-size: 17px; color: #0b2e59; }
+  .product p { margin: 0; font-size: 14px; color: #5a6679; line-height: 1.55; }
+
+  .band { background: #f3f6fb; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .step { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(11,46,89,0.06); }
+  .step .num { color: #1e56d8; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .step h3 { margin: 8px 0 8px; font-size: 18px; color: #0b2e59; }
+  .step p { margin: 0; font-size: 14px; color: #5a6679; line-height: 1.55; }
+
+  .audience { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+  .aud { border-left: 4px solid #1e56d8; background: #f7f9fc; padding: 20px 22px; border-radius: 8px; }
+  .aud h3 { margin: 0 0 8px; font-size: 17px; color: #0b2e59; }
+  .aud ul { margin: 0; padding-left: 18px; font-size: 14px; color: #4a5568; line-height: 1.8; }
+
+  footer { background: #0b2e59; color: #c8d3e6; padding: 40px 32px; font-size: 14px; }
+  .footer-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 28px; }
+  footer h4 { color: #fff; margin: 0 0 10px; font-size: 14px; }
+  footer p, footer li { line-height: 1.9; margin: 0; }
+  footer ul { list-style: none; padding: 0; margin: 0; }
+  .legal { max-width: 1080px; margin: 28px auto 0; padding-top: 18px; border-top: 1px solid #1e3f6b; font-size: 12px; color: #8ea0bf; }
+
+  @media (max-width: 900px) {
+    .hero-inner, .steps, .audience, .footer-grid { grid-template-columns: 1fr; }
+    .products { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+    .hero h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="#">Find a provider</a>
+  <a href="#">Pay a bill</a>
+  <a href="#">Contact us</a>
+</div>
+
+<header>
+  <div class="logo">Triple<span>-S</span></div>
+  <nav>
+    <a href="#plans">Plans</a>
+    <a href="#members">Members</a>
+    <a href="#providers">Providers</a>
+    <a href="#employers">Employers</a>
+    <a href="#help">Help</a>
+  </nav>
+  <a class="login" href="#">Member login</a>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Coverage that keeps you and your family covered</h1>
+      <p>Find plans, manage your benefits, check claims and connect with care teams. Our digital tools make it simple to get what you need, when you need it.</p>
+      <div class="cta">
+        <a class="btn btn-light" href="#plans">Explore plans</a>
+        <a class="btn btn-outline" href="#help">Talk to us</a>
+      </div>
+    </div>
+    <div class="quick">
+      <h2>Quick access</h2>
+      <a class="quick-item" href="#"><div>Check eligibility<small>Confirm your coverage</small></div><span class="arrow">&rarr;</span></a>
+      <a class="quick-item" href="#"><div>View claims<small>Track status and explanations of benefits</small></div><span class="arrow">&rarr;</span></a>
+      <a class="quick-item" href="#"><div>Find a doctor<small>Search our in-network providers</small></div><span class="arrow">&rarr;</span></a>
+      <a class="quick-item" href="#"><div>Pay my premium<small>Make a secure payment</small></div><span class="arrow">&rarr;</span></a>
+    </div>
+  </div>
+</div>
+
+<section id="plans">
+  <div class="wrap">
+    <h2 class="section-title">Plans for every stage of life</h2>
+    <p class="section-sub">Choose the coverage that fits your needs and budget.</p>
+    <div class="products">
+      <div class="product">
+        <div class="icon">H</div>
+        <h3>Individual and family</h3>
+        <p>Medical coverage with access to a broad network of hospitals, specialists and primary care physicians.</p>
+      </div>
+      <div class="product">
+        <div class="icon">M</div>
+        <h3>Medicare Advantage</h3>
+        <p>Plans for seniors that combine hospital, medical and prescription coverage with added benefits.</p>
+      </div>
+      <div class="product">
+        <div class="icon">D</div>
+        <h3>Dental and vision</h3>
+        <p>Preventive, basic and major dental care, along with routine eye exams and eyewear allowances.</p>
+      </div>
+      <div class="product">
+        <div class="icon">E</div>
+        <h3>Employer plans</h3>
+        <p>Group health solutions for businesses of every size, with administration and wellness support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="members">
+  <div class="wrap">
+    <h2 class="section-title">How it works</h2>
+    <p class="section-sub">Getting care is simpler when your coverage is easy to manage.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">Step 1</div>
+        <h3>Confirm your coverage</h3>
+        <p>Verify eligibility and benefits before a visit so you know what to expect.</p>
+      </div>
+      <div class="step">
+        <div class="num">Step 2</div>
+        <h3>Get approvals faster</h3>
+        <p>Check the status of prior authorizations for procedures and imaging, online or by phone.</p>
+      </div>
+      <div class="step">
+        <div class="num">Step 3</div>
+        <h3>Track claims and costs</h3>
+        <p>Review explanations of benefits, copayments and payment history in one place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="providers">
+  <div class="wrap">
+    <h2 class="section-title">Who we serve</h2>
+    <p class="section-sub">Tools designed for each member of the care community.</p>
+    <div class="audience">
+      <div class="aud">
+        <h3>Members</h3>
+        <ul>
+          <li>Plan and ID card access</li>
+          <li>Claims and benefits</li>
+          <li>Find in-network care</li>
+        </ul>
+      </div>
+      <div class="aud">
+        <h3>Providers</h3>
+        <ul>
+          <li>Eligibility and authorizations</li>
+          <li>Claims and payment status</li>
+          <li>Secure provider self-service</li>
+        </ul>
+      </div>
+      <div class="aud">
+        <h3>Employers</h3>
+        <ul>
+          <li>Group enrollment</li>
+          <li>Billing and reporting</li>
+          <li>Wellness programs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="help">
+  <div class="footer-grid">
+    <div>
+      <h4>Triple-S</h4>
+      <p>Affordable, reliable health coverage for individuals, families, seniors and employers.</p>
+    </div>
+    <div>
+      <h4>Members</h4>
+      <ul><li>Member login</li><li>Find a doctor</li><li>Pay a bill</li></ul>
+    </div>
+    <div>
+      <h4>Providers</h4>
+      <ul><li>Provider login</li><li>Prior authorization</li><li>Claims</li></ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul><li>Customer service</li><li>Help center</li><li>Locations</li></ul>
+    </div>
+  </div>
+  <div class="legal">
+    &copy; 2026 Triple-S . All rights reserved. This is a demonstration page.
+  </div>
+</footer>
+
+<script>
+  (function () {
+    
+    const styleEl = document.createElement("style");
+    styleEl.textContent = `
+      :root {
+        --cresta-widget-window-font-family: inter;
+        --cresta-widget-chat-background-color: rgba(255, 255, 255, 0.8);
+        --cresta-widget-user-message-text-color: #ffffff;
+        --cresta-widget-button-titlebar-font-color: #000000;
+        --cresta-widget-button-titlebar-subtitle-color: #000000;
+        --cresta-widget-form-button-background-color: rgba(30, 86, 216, 1);
+        --cresta-widget-form-button-text-color: #ffffff;
+        --cresta-widget-form-file-input-button-text-color: rgba(30, 86, 216, 1);
+        --cresta-widget-article-source-button-color: rgba(30, 86, 216, 1);
+        --cresta-widget-article-source-button-hover-color: rgba(24, 69, 173, 1);
+        --cresta-widget-input-border-color: rgba(30, 86, 216, 1);
+        --cresta-widget-send-icon-active-color: #ffffff;
+        --cresta-widget-send-icon-background-active-color: rgba(30, 86, 216, 1);
+        --ai-message-agent-waiting-response-icon-background-color: #205AE3;
+      }
+    `;
+    document.head.appendChild(styleEl);
+
+    const crestaWidget = document.createElement("cresta-ai-agent-widget");
+    crestaWidget.setAttribute("ui-roundness", "oval");
+    crestaWidget.setAttribute("selected-theme", "glass");
+    crestaWidget.setAttribute("cresta-customer", "firstsource");
+    crestaWidget.setAttribute("cresta-profile", "us-west-2");
+    crestaWidget.setAttribute("cresta-usecase", "voice");
+    crestaWidget.setAttribute("cresta-agent", "01a27331-9f75-7073-acb1-0dbc9045c8be");
+    crestaWidget.setAttribute("cresta-api", "https://api.streaming.us-west-2-prod.cresta.com");
+    crestaWidget.setAttribute("cresta-auth-endpoint", "https://auth.us-west-2-prod.cresta.com");
+    crestaWidget.setAttribute("auth-client-id", "0va-01a27331-9f75-7073-acb1-0db-jc24njhc");
+    crestaWidget.setAttribute("recaptcha-site-key", "6LdsFkcuAAAAAGQvTusJrnr9ry9fQzkfJSIrKX8e");
+    crestaWidget.setAttribute("recaptcha-checkbox-site-key", "6LfLC0cuAAAAAOWyc7lxxd3xkAln8SaSRosk1glt");
+    document.body.appendChild(crestaWidget);
+
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = "https://va-widget.us-west-2-prod.cresta.ai/ai-agent-widget/index.js";
+    document.body.appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
